@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+
+<head>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+	<meta name="description" content="This is DarkStar, see it live now!">
+	<meta name="author" content="Skilltech Web Design">
+	<meta name="keywords" content="DarkStar, dark theme, best dark theme, best dark html, best dark website design, best dark websites, dark web design, best html themes, best html templates, best websites, dark portfolio, dark creative, gsap theme, skilltech, skilltech web design"/>
+
+	<meta property="og:title" content="DarkStar - The Ultimate Dark HTML Template"/>
+	<meta property="og:description" content="Superior Dark Multipurpose Theme · $235 Added Value · Stunning Effects & Clean Code · Build a Website Today with DarkStar!"/>
+	<meta property="og:image" content="assets/images/facebook-post-image-default.jpg"/>
+	<meta property="og:site_name" content="SkilltechWebDesign.com"/>
+	<title>Cart</title>
+	<link rel="apple-touch-icon-precomposed" type="image/x-icon" href="../../../sentinel.skilltechwebdesign.com/echo/skilltech/darkstart-html/apple-touch-icon-72x72-precomposed.png" sizes="72x72" />
+	<link rel="apple-touch-icon-precomposed" type="image/x-icon" href="../../../sentinel.skilltechwebdesign.com/echo/skilltech/darkstart-html/apple-touch-icon-114x114-precomposed.png" sizes="114x114" />
+	<link rel="apple-touch-icon-precomposed" type="image/x-icon" href="../../../sentinel.skilltechwebdesign.com/echo/skilltech/darkstart-html/apple-touch-icon-144x144-precomposed.png" sizes="144x144" />
+	<link rel="apple-touch-icon-precomposed" type="image/x-icon" href="../../../sentinel.skilltechwebdesign.com/echo/skilltech/darkstart-html/apple-touch-icon-precomposed.png" />
+	<!-- Bootstrap CSS -->
+	<link href="assets/vendor/bootstrap/5.1.3/bootstrap.min.css" rel="stylesheet">
+	<!-- Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com/">
+	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Lato:wght@100;300;400;700;900&amp;family=Poppins:wght@200;300;400;600;700;800&amp;family=Syncopate:wght@400;700&amp;display=swap" rel="stylesheet">
+	<!-- Icon Fonts -->
+	<link href="assets/vendor/icomoon/icomoon.min.css" rel="stylesheet">
+	
+	<!-- Off Canvas Menu - Default Theme -->
+	<link href="assets/vendor/offcanvas-nav/hc-offcanvas-nav.css" rel="stylesheet" />
+
+	<!-- Theme CSS -->
+	<link href="assets/css/theme.css" rel="stylesheet">
+	<link href="assetsz/css/theme-colors.css" rel="stylesheet">
+
+	<!-- Theme Preview Only CSS -->
+	<link href="assets/css/theme-preview-color-styler.css" rel="stylesheet">
+
+	<!-- jQuery -->
+	<script src="assets/vendor/jquery/jquery.min.js"></script>
+
+	<!-- Slick (carousel) -->
+	<link href="assets/vendor/slick/1.8.1/slick.css" rel="stylesheet">
+	<link href="assets/vendor/slick/1.8.1/slick-theme-skilltech.css" rel="stylesheet">
+	
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-0CK5T93V47"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-0CK5T93V47');
+	</script>
+
+</head>
+<style>
+	/* BIDUA Beauty */
+	.cart {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+	  overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0; 
+      border-bottom: 1px solid #ddd;
+      flex-wrap: wrap;
+	  overflow-x: auto !important;
+    }
+	/* BIDUA Beauty */
+	.cart {
+        flex-direction: row;  /* Keep items in a row layout */
+        overflow-x: auto;  /* Enables horizontal scroll */
+        -webkit-overflow-scrolling: touch;  /* Smooth scrolling for mobile */
+    }
+
+    .cart-item {
+        min-width: 450px;  /* Items will have a minimum width to make them scrollable */
+        flex: 0 0 auto;  /* Prevent items from shrinking */
+        margin-right: 10px;  /* Add space between items */
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .item-details {
+      flex: 2;
+      padding-left: 15px;
+    }
+
+    .item-title {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .quantity {
+      width: 60px;
+    }
+     /* BIDUA Beauty */
+    .item-price,
+    .item-total {
+      width: 80px;
+      text-align: right;
+      font-weight: bold;
+    }
+
+    .remove {
+      color: red;
+      cursor: pointer;
+      font-size: 40px;
+      padding-left: 10px;
+    }
+
+    .cart-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+	
+/*Prevent text selection*/
+span{
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+ .modal-open {
+      overflow: hidden; /* Prevent scrolling when modal is open */
+    }
+
+	/* BIDUA Beauty */
+    /* Center the open modal button */
+    .center-button-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    
+    }
+
+    #open-modal-btn {
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;  /* Center the modal content horizontally */
+      align-items: center;      /* Center the modal content vertically */
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+     /* BIDUA Beauty */
+	 
+    /* Modal Content */
+    .modal-content {
+      background-color: #5c5858;
+      padding: 30px;
+      border-radius: 10px;
+      width: 400px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transform: translateY(-30px);
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Show the modal when it's active */
+    .modal-overlay.open {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Animate modal content on show */
+    .modal-overlay.open .modal-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Close button styles */
+    .close-modal-btn {
+      margin-top: 20px;
+      font-size: 24px;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+	  border:3px solid white !important;
+      transition: background-color 0.3s ease;
+    }
+
+    .close-modal-btn:hover {
+      background-color: #333;
+    }
+
+	/* BIDUA Beauty */
+@media (max-width: 600px) {
+  /* Button adjustment for mobile */
+  #open-modal-btn {
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+
+  /* Modal content adjustment for smaller screens */
+  .modal-content {
+    width: 90%; /* Make modal content take up 90% of the screen width on mobile */
+    padding: 20px;
+  }
+
+  /* Close button styling for mobile */
+  .close-modal-btn {
+    font-size: 20px; /* Smaller close button on mobile */
+	
+  }
+}
+
+@media (max-width: 400px) {
+  /* Further button and modal adjustment for very small screens */
+  #open-modal-btn {
+    font-size: 14px; /* Further reduce font size on smaller screens */
+  }
+  /* BIDUA Beauty */
+
+  .modal-content {
+    width: 85%; /* Ensure the modal is not too wide on very small screens */
+    padding: 15px;
+  }
+
+  .close-modal-btn {
+    font-size: 18px; /* Smaller close button on very small screens */
+  }
+}
+    
+</style>
+<body class="sk__news-page dark-shade-1-bg">
+
+	<main id="primary" class="site-main">
+
+		<!-- Back to top button -->
+		<div class="sk__back-to-top-wrap">
+			<a class="sk__back-to-top" href="#smooth-content"><span class="sk__back-to-top"></span></a>
+		</div>
+
+		<!-- Navigation Menu
+		================================================== -->
+		<div class="sk__mobile-menu-bar"></div>
+
+		<!-- Dynamically controlled with JS! -->
+		<a class="sk__mobile-main-logo" href="#"><img alt="Website logo." src="assets/images/logo3.png"></a>
+
+			<nav id="main-nav" style="opacity: 0;" class="sk__menu navbar sk__navbar navbar-expand-lg navbar-dark static-top">
+			
+				<!-- Desktop Menu Logo -->
+				<a class="navbar-brand" href="#"><img id="sk__main-logo" alt="Website logo." src="assets/images/logo3.png"></a>
+			
+				<!-- The Menu -->
+				<ul class="navbar-nav ms-auto">
+			
+					<!-- Mobile Menu Logo (only use if "close" buttons are set to false in JS) -->
+					<li data-nav-custom-content class="custom-content sk__mobile-menu-logo">
+						<a class="sk__mobile-navbar-brand" href="#"><img alt="Website mobile logo."
+								src="assets/images/logo3.png"></a>
+					</li>
+			
+					<!-- Regular Menu Items Start -->
+					<li class="nav-item menu-item-has-children">
+						<a class="nav-link hvr-underline-from-center" href="index.html">Home</a>
+			
+					</li                                                                                                                                                      >
+			
+					<li class="nav-item menu-item-has-children">
+						<a class="nav-link hvr-underline-from-center" href="about.html">About us</a>
+			
+					</li>
+			
+					<li class="nav-item menu-item-has-children">
+						<a class="nav-link hvr-underline-from-center" href="product.html">Product Details</a>
+			
+					</li>
+					<li class="nav-item menu-item-has-children">
+						<a class="nav-link hvr-underline-from-center" href="contact.html">Contact</a>
+			
+					</li>
+			
+			
+					<!-- Regular Menu Items End -->
+			
+					<!-- Mobile Menu Social Icons -->
+					<li data-nav-custom-content class="custom-content sk__menu-socials">
+						<section class="footer-socials-section">
+							<h3><strong>Connect</strong> with us</h3>
+							<div class="footer-socials-inner">
+								<div class="footer-socials">
+									<a class="social-icons" href="https://www.facebook.com/SkilltechWebDesign"
+										target="_blank"><span><span class="icon-facebook1"></span></span></a>
+									<a class="social-icons" href="https://www.facebook.com/SkilltechWebDesign"
+										target="_blank"><span><span class="icon-twitter1"></span></span></a>
+									<a class="social-icons" href="https://www.facebook.com/SkilltechWebDesign"
+										target="_blank"><span><span class="icon-behance1"></span></span></a>
+									<a class="social-icons" href="https://www.facebook.com/SkilltechWebDesign"
+										target="_blank"><span><span class="icon-dribbble1"></span></span></a>
+								</div>
+							</div>
+						</section>
+					</li>
+			
+				</ul>
+			</nav>
+		<!-- /.sk__menu -->
+
+		<div id="smooth-wrapper" class="pushable-content">
+			<div id="smooth-content">
+
+
+				<!-- Header Section
+				================================================== -->
+				<section class="sk__news-header sk__parallax-container position-relative sk__header-t-m dark-shade-5-border">
+					
+					<img class="sk__parallax-element-3 sk__fade-in-1" src="assets/images/news-hero-image.jpg" alt="Hero image.">
+
+					<div class="container sk__supercontainer">
+						<div class="row text-center text-sm-start">
+							<div class="col-12 mb-5">
+								<div class="cover-text-wrapper">
+									<div class="fancy-gradient-text-box">
+										<h1 class="super-heading sk__gradient-fancy-text">Cart</h1>
+									</div>
+								</div>
+								<h2 class="h2-large sk__fade-in-6"> Add your Item in  the Cart</h2>
+							</div>
+						</div>
+					</div>
+
+				</section>
+				<!-- /.sk__article-header -->
+
+				<!-- News Body
+				================================================== -->
+				<section class="sk__blog-content sk__blog-main-content sk__blog-feed sk__blog-style-v1-magazine pt-5 sk__fade-in-9">
+					<div class="container sk__supercontainer">
+						<div class="row">
+				
+							<!-- Blog Feed Column
+							================================================== -->
+							<div class="col-12 sk__feed-col">
+
+							<div class="cart">
+							<div class="cart-item">
+								<div class="item-price">Image</div>
+								<div class="item-details">
+									<div class="item-title">Product</div>
+									
+					..			</div>
+							
+								<div class="item-price">Price</div>
+								<div class="item-total">Total</div>
+								<div class="item-price">Remove</div>
+							</div>
+								<div class="cart-item">
+									<img src="assets/images/creamnew12.png" alt="Product">
+									<div class="item-details">
+										<div class="item-title">Face Cream</div>
+									
+									</div>
+									
+									<div class="item-price">$14.99</div>
+									<div class="item-total">$14.99</div>
+									<span class="remove">&times;</span>
+								</div>
+							
+								
+								<div class="cart-footer">
+									<div>Total Items: 1</div>
+									<div>Total Price: $34.97</div>
+								</div>
+							
+							</div>
+							<div class="center-button-container">
+<a class="btn btn-outline-light" id="open-modal-btn" role="button" style="float: right;">
+	Checkout ->
+</a>
+							</div>
+						
+							</div>
+							<!-- /.sk__feed-col -->
+                         
+						</div>
+                            <div class="modal-overlay" id="modal">
+														<div class="modal-content">
+															<a href="Asagust.html" style="background-color: #000;color: #fff;">As a Guest</a>
+															<p>Or</p>
+															<a href="registration.html" style="background-color: #000;color: #fff;">Register Now</a>
+															<button class="close-modal-btn" style="font-size: 25px;">&times;</button>
+													
+													
+														</div>
+													</div>
+					</div>
+				</section>
+				<!-- /.sk__blog-content -->
+
+
+				<!-- Footer
+				================================================== -->
+					<footer class="dark-shade-2-bg position-relative">
+					
+						<div class="footer-background-container sk__absolute">
+							<div class="sk__gradient-background-tint footer-background sk__absolute"></div>
+						</div>
+					
+						<div class="container sk__supercontainer position-relative">
+					
+							<div class="row footer-top">
+								<div class="col-12 col-sm-6 top-footer-logo">
+									<img src="assets/images/logo3.png" alt="Website logo for the footer.">
+								</div>
+								<div class="col-12 col-sm-6 top-footer-tagline">
+									<h5 class="h5-elegant">Let Your Skin <strong> Shine with BIDUA Beauty</strong></h5>
+								</div>
+							</div>
+					
+							<span class="divider sk__subtle-divider"></span>
+					
+							<div class="row footer-main text-center text-sm-start">
+								<div class="col-md-12 col-lg-6 footer-main-large-col mb-4 mb-lg-0">
+									<div class="fancy-gradient-text-box">
+										<h3 class="h3-elegant sk__gradient-fancy-text">Unveil Your True Beauty with BIDUA.</h3>
+									</div>
+									<p class="p-v2 mw-440">BIDUA Beauty cream, luxurious bottle, natural glow, remove wrinkles, nourishing
+										ingredients,
+										elegant packaging,
+										wellness photo booth. beauty ritual expert, mindful glow,
+									</p>
+									<h5>Contact Details</h5>
+									<p class="p-v2 mw-440"><span>BIDUA Industries Pvt Ltd <br /> H-77 Ground Floor
+										</span><br /><span>info@biduabeauty.com</span></p>
+								</div>
+								<div class="col-sm-12 col-md-6 col-lg-3 footer-main-small-col widget_nav_menu">
+					
+									<ul>
+										<li>
+											<a href="#" class="footer-main-links gradient-links">About </a>
+										</li>
+										<li>
+											<a href="#" class="footer-main-links gradient-links">Product</a>
+										</li>
+										<li>
+											<a href="#" class="footer-main-links gradient-links">Pricing & Terms</a>
+										</li>
+										<li>
+											<a href="#" class="footer-main-links gradient-links">Home</a>
+										</li>
+										<li>
+											<a href="#" class="footer-main-links gradient-links">Contact Us</a>
+										</li>
+									</ul>
+								</div>
+								<div class="col-sm-12 col-md-6 col-lg-3 footer-main-small-col">
+									<div class="row">
+										<div class="col">
+											<!-- Footer Social Icons Menu -->
+											<section class="footer-socials-section">
+												<h5>Follow Us & Stay Informed</h5>
+												<div class="footer-socials-inner">
+													<div class="footer-socials">
+														<a class="social-icons" href="https://www.facebook.com/SkilltechWebDesign"
+															target="_blank"><span><span class="icon-facebook1"></span></span></a>
+														<a class="social-icons" href="https://www.facebook.com/SkilltechWebDesign"
+															target="_blank"><span><span class="icon-twitter1"></span></span></a>
+														<a class="social-icons" href="https://www.facebook.com/SkilltechWebDesign"
+															target="_blank"><span><span class="icon-behance1"></span></span></a>
+														<a class="social-icons" href="https://www.facebook.com/SkilltechWebDesign"
+															target="_blank"><span><span class="icon-dribbble1"></span></span></a>
+													</div>
+												</div>
+											</section>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col">
+											<!-- Widget - Subscribe
+																			================================================== -->
+											<div class="widget custom_subscribe_widget">
+												<div class="sk__widget-inner">
+					
+													<!-- Preview Only Static Form -->
+													<form class="sk__form sk__subscribe-form">
+														<div class="form-group">
+															<input type="email" name="the_email" placeholder="Enter email address*"
+																tabindex="1">
+														</div>
+														<button type="submit" tabindex="2">SUB</button>
+													</form>
+					
+												</div>
+											</div>
+											<!-- /.custom_subscribe_widget -->
+										</div>
+									</div>
+								</div>
+							</div>
+					
+							<span class="divider sk__subtle-divider"></span>
+					
+							<div class="row footer-bottom">
+								<div class="col-xs-12 col-sm-6 col-md-4 text-center text-sm-start">
+					
+								</div>
+								<div class="col-12 col-md-4 order-xs-3 order-sm-3 order-md-2 text-center text-sm-start text-md-center">
+									<p class="p-footer-copyright">Copyright © 2025 </p>
+								</div>
+								<div class="col-xs-12 col-sm-6 col-md-4 order-sm-2 order-md-3 text-center text-sm-end">
+									<a class="footer-bottom-right-links" href="#" target="_blank">Privacy</a>
+									<a class="footer-bottom-right-links" href="#" target="_blank">Terms</a>
+									<a class="footer-bottom-right-links" href="#" target="_blank">Contact</a>
+								</div>
+							</div>
+						</div>
+					
+					</footer>
+
+
+				<!-- Helper div for inserting before scripts
+				================================================== -->
+				<div class="sk__body-end"></div>
+
+			</div>
+			<!-- /#smooth-content -->
+
+		</div>
+		<!-- /#smooth-wrapper -->
+
+	</main>
+	<!-- /main#primary.site-main -->
+
+
+	<!-- Scripts / Body End
+	================================================== -->
+	<!-- Vendor Scripts -->
+	<script src="assets/vendor/bootstrap/5.1.3/bootstrap.min.js"></script>
+	<script src="assets/vendor/offcanvas-nav/hc-offcanvas-nav.js"></script>
+	<script src="assets/vendor/greensock/gsap.min.js"></script>
+	<script src="assets/vendor/greensock/ScrollTrigger.min.js"></script>
+	<script src="assets/vendor/greensock/ScrollSmoother.min.js"></script>
+	<script src="assets/vendor/greensock/ScrollToPlugin.min.js"></script>
+	<script src="assets/vendor/slick/1.8.1/slick.min.js"></script>
+	<script src="assets/vendor/parallax/3.1.0/parallax.min.js"></script>
+
+	
+
+	<!-- Main Theme JS File -->
+	<script src="assets/js/theme.js"></script>
+
+	<!-- Theme Preview Only Scripts -->
+	<script src="assets/vendor/spectrum/spectrum.min.js"></script>
+	<script src="assets/vendor/clipboard/clipboard.min.js"></script>
+	<script src="assets/js/theme-preview-only.js"></script>
+
+	<!-- Theme Preview Only CSS -->
+	<link href="assets/vendor/spectrum/spectrum.min.css" rel="stylesheet">
+
+</body>
+<script>
+	 const modal = document.getElementById('modal');
+		const openBtn = document.getElementById('open-modal-btn');
+		const closeBtn = document.querySelector('.close-modal-btn');
+
+		// Open the modal
+		function openModal() {
+			modal.classList.add('open');
+			document.body.classList.add('modal-open');
+		}
+
+		// Close the modal
+		function closeModal() {
+			modal.classList.remove('open');
+			document.body.classList.remove('modal-open');
+		}
+
+		openBtn.addEventListener('click', openModal);
+		closeBtn.addEventListener('click', closeModal);
+
+		// Close modal when clicking outside the content
+		modal.addEventListener('click', (e) => {
+			if (e.target === modal) {
+				closeModal();
+			}
+		});
+
+		// Close modal with ESC key
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape') {
+				closeModal();
+			}
+		});
+</script>
+</html>
